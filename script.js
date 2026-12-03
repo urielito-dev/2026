@@ -50,7 +50,7 @@ const cds=[...document.querySelectorAll(".cd")];
 function out(g){
   if(g.classList.contains("off"))return;
   g.classList.add("off");
-  if(--left===0)setTimeout(oscuro,2000); // dura lo mismo que la animación del humo
+  if(--left===0)oscuro(); // negro inmediato al apagarse la última vela
 }
 cds.forEach(g=>g.onclick=()=>out(g));
 $("#blow").onclick=()=>cds.forEach(g=>out(g));
