@@ -1,1 +1,45 @@
-
+:root{color-scheme:dark;--ink:#070816;--dusk:#1b1440;--gold:#ffd27a;--rose:#ff7aa8;--paper:#fbf1de;--text:#f6efe6;--serif:"Cormorant Garamond",Georgia,serif;--hand:"Caveat","Segoe Script",cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--text);font-family:var(--serif);overflow:hidden}
+.st{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity 1.2s}
+.st.on{opacity:1;pointer-events:auto}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--gold);border:0;border-radius:999px;padding:.7rem 1.6rem;font-size:1.15rem;font-weight:500}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1{font-weight:500;font-style:italic;font-size:clamp(1.8rem,6vw,3rem);text-align:center}
+/* cuenta regresiva */
+#s-count{background:radial-gradient(ellipse at 50% 120%,var(--dusk),var(--ink) 70%)}
+.cd-row{display:flex;gap:clamp(.6rem,3vw,1.6rem)}
+.cd-box{text-align:center;min-width:64px}
+.cd-box b{display:block;font-size:clamp(2.4rem,10vw,4.5rem);font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1}
+.cd-box span{font-size:1rem;opacity:.75}
+/* carta */
+#s-letter{background:radial-gradient(ellipse at 50% 100%,var(--dusk),var(--ink) 75%)}
+.paper{background:var(--paper);color:#4a3a35;width:min(440px,100%);max-height:68vh;overflow:auto;padding:28px 26px;border-radius:4px;box-shadow:0 20px 50px #0009;font-family:var(--hand);font-size:1.4rem;line-height:1.45;transition:transform 1.1s cubic-bezier(.6,0,.9,.4),opacity 1.1s;transform:rotate(-1.2deg)}
+.paper p+p{margin-top:.8rem}
+.paper.away{transform:translateY(-120vh) rotate(-9deg);opacity:0}
+/* pastel */
+#s-cake{background:radial-gradient(ellipse at 50% 60%,#2a1650,var(--ink) 75%)}
+#cake{width:min(340px,86vw);overflow:visible}
+.cd{cursor:pointer}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s ease-in-out infinite alternate}
+.cd.off .fl{display:none}
+.sm{opacity:0;fill:#cfc8e8}
+.cd.off .sm{animation:sm 2s forwards}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+@keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+#hint{opacity:.8;text-align:center;transition:opacity .6s}
+/* viaje y sistema solar */
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#s-solar{justify-content:flex-start;pointer-events:none}
+#s-solar.on{pointer-events:auto}
+#s-solar>*{position:relative;z-index:2}
+#s-solar canvas{z-index:1}
+.top{text-align:center;padding-top:.6rem}
+.top p{opacity:.8;margin-top:.3rem}
+#info{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(460px,92vw);background:#0b0d24ee;border:1px solid #ffffff30;border-radius:14px;padding:16px 18px;opacity:0;transition:.4s;pointer-events:none;z-index:3}
+#info.on{opacity:1;transform:translate(-50%,0)}
+#info b{display:block;font-size:1.5rem;color:var(--gold);font-weight:500}
+#info span{font-family:var(--hand);font-size:1.35rem;line-height:1.3}
+.spd{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:3;font-size:.95rem;opacity:.8;display:flex;gap:.4rem;align-items:center}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
