@@ -50,12 +50,14 @@ const cds=[...document.querySelectorAll(".cd")];
 function out(g){
   if(g.classList.contains("off"))return;
   g.classList.add("off");
-  if(--left===0)setTimeout(oscuro,1000);
+  if(--left===0)setTimeout(oscuro,2000); // dura lo mismo que la animación del humo
 }
 cds.forEach(g=>g.onclick=()=>out(g));
-$("#blow").onclick=()=>cds.forEach((g,i)=>setTimeout(()=>out(g),i*280));
+$("#blow").onclick=()=>cds.forEach(g=>out(g));
 function oscuro(){
-  show("");                                     // todo se pone negro
+  stages.forEach(s=>s.style.transition="none"); // corte instantáneo a negro
+  show("");
+  setTimeout(()=>stages.forEach(s=>s.style.transition=""),100);
   setTimeout(()=>{show("s-warp");warp()},1800);
 }
 
