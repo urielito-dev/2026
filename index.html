@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<section class="st on" id="s-count">
+  <h1 id="ttl">Falta muy poquito para tu día</h1>
+  <div class="cd-row">
+    <div class="cd-box"><b id="d">0</b><span>días</span></div>
+    <div class="cd-box"><b id="h">00</b><span>horas</span></div>
+    <div class="cd-box"><b id="m">00</b><span>min</span></div>
+    <div class="cd-box"><b id="s">00</b><span>seg</span></div>
+  </div>
+</section>
+
+<section class="st" id="s-letter">
+  <div class="paper">
+    <p>Mi amor,</p>
+    <p>Feliz cumpleaños. Aquí va tu carta: cámbiala por lo que quieras decirle.</p>
+    <p>Aunque estemos lejos, cada día me acerco un poquito más a ti. Gracias por existir y por ser mi lugar favorito, esté donde esté.</p>
+    <p>Te amo, siempre.</p>
+  </div>
+  <button id="close">Quitar la carta</button>
+</section>
+
+<section class="st" id="s-cake">
+  <svg id="cake" viewBox="0 0 300 290" aria-label="Pastel con velas"></svg>
+  <p id="hint">Toca las velas para apagarlas y pide un deseo</p>
+  <button id="blow">Soplar todas</button>
+</section>
+
+<section class="st" id="s-warp"><canvas id="warp"></canvas></section>
+
+<section class="st" id="s-solar">
+  <canvas id="sol"></canvas>
+  <div class="top"><h1 id="hb">Feliz cumpleaños</h1><p>Toca un planeta</p></div>
+  <label class="spd">velocidad <input id="spd" type="range" min="0.2" max="4" step="0.1" value="1"></label>
+  <div id="info" role="status"><b id="pn"></b><span id="pm"></span></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
